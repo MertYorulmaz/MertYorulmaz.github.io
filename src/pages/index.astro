@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { getPublishedProjects, projectUrl } from '../lib/projects';
+import { profile } from '../lib/profile';
+
+const projects = await getPublishedProjects();
+const featured = projects[0];
+const featuredImage = featured && (featured.data.featuredImage ?? featured.data.cover);
+const description = 'Mert Yorulmaz is a software developer in Türkiye. View independent products, the Stylized Sky & Weather case study, and his CV.';
+---
+
+<SiteLayout title={`${profile.name} · ${profile.title}`} description={description}>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="name">
+      <div class="hero-copy">
+        <p class="eyebrow hero-role">{profile.title}</p>
+        <h1 id="name">Mert <em>Yorulmaz</em></h1>
+        <p class="hero-intro">I build software for developers and publish independent products.</p>
+        <div class="hero-actions">
+          <a class="button" href="#work">See my work <span aria-hidden="true">↓</span></a>
+          <a class="quiet-link" href={profile.cv}>View CV <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      {featured && featuredImage && (
+        <figure class="hero-figure">
+          <a href={projectUrl(featured.id)} class="hero-photo" aria-label={`Read the ${featured.data.title} case study`}>
+            <Image src={featuredImage.image} alt={featuredImage.alt} widths={[480, 800, 1200, 1600]} sizes="(max-width: 720px) calc(100vw - 58px), (max-width: 1350px) 53vw, 730px" format="avif" quality={76} priority />
+          </a>
+          <figcaption>
+            <span>{featured.data.title}</span>
+            <span>{featuredImage.caption}</span>
+          </figcaption>
+        </figure>
+      )}
+    </section>
+
+    {projects.length > 0 && (
+      <section class="work-section" id="work" aria-labelledby="work-heading">
+        <h2 id="work-heading">Selected work</h2>
+        <div class="work-list">
+          {projects.map(({ id, data }) => (
+            <article class="project-card">
+              <div class="card-photo">
+                <Image src={data.card.image} alt={data.card.alt} widths={[480, 800, 1200, 1600]} sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1350px) 54vw, 737px" format="avif" quality={75} loading="lazy" />
+              </div>
+              <div class="card-copy">
+                <header>
+                  <p class="eyebrow">{data.brand} <span aria-hidden="true">/</span> {data.platform}</p>
+                  <h3>{data.title}</h3>
+                  <p>{data.summary}</p>
+                </header>
+                <div class="card-actions">
+                  <a class="card-primary" href={projectUrl(id)}>Read the case study <span aria-hidden="true">↗</span></a>
+                  {data.links[0] && <a class="quiet-link" href={data.links[0].href}>{data.links[0].label} <span aria-hidden="true">↗</span></a>}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="about" id="about" aria-labelledby="about-heading">
+      <div class="about-intro">
+        <h2 id="about-heading">About</h2>
+        <p>I’m a software developer based in Türkiye. I work on independent products and real-time systems, with experience taking a developer tool through to a commercial release.</p>
+        <p>I use AI to explore and implement ideas, then review changes and test them in the project. I’m open to software development opportunities in Türkiye and remote roles.</p>
+      </div>
+      <div class="about-details">
+        <div>
+          <h3 class="eyebrow">Experience</h3>
+          <p><strong>Independent Software Developer</strong><br />Devotia 3D · October 2026–present</p>
+        </div>
+        <div>
+          <h3 class="eyebrow">Education</h3>
+          <p><strong>Eastern Mediterranean University</strong><br />Undergraduate studies in game design and animation<br />Expected graduation June 2027</p>
+        </div>
+        <div class="about-cv" aria-label="CV downloads" role="group">
+          <a class="quiet-link" href={profile.cv} download>English CV <span aria-hidden="true">↓</span></a>
+          <a class="quiet-link" href={profile.cvTr} download lang="tr">Türkçe CV <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+  </div>
+</SiteLayout>

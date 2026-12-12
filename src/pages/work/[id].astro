@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getPublishedProjects } from '../../lib/projects';
+import { profile } from '../../lib/profile';
+import '../../styles/case-study.css';
+
+export async function getStaticPaths() {
+  const projects = await getPublishedProjects();
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { data } = Astro.props.project;
+---
+
+<SiteLayout title={`${data.title} · ${profile.name}`} description={data.summary} type="article" image={data.socialImage} imageAlt={`${data.title} portfolio preview`}>
+  <article class="wrap case">
+    <a class="back-link quiet-link" href="/#work"><span aria-hidden="true">←</span> Selected work</a>
+    <header class="case-heading">
+      <div>
+        <p class="eyebrow case-release">{data.release}</p>
+        <h1>{data.title}</h1>
+        <p class="case-lede">{data.summary}</p>
+      </div>
+      <div class="case-meta">
+        <dl>
+          <div><dt>Platform</dt><dd>{data.platform}</dd></div>
+          <div><dt>Publisher</dt><dd>{data.brand}</dd></div>
+          <div><dt>Role</dt><dd>{data.role}</dd></div>
+        </dl>
+        {data.links[0] && <a class="button" href={data.links[0].href}>{data.links[0].label} <span aria-hidden="true">↗</span></a>}
+      </div>
+    </header>
+
+    <figure class="case-cover">
+      <Image src={data.cover.image} alt={data.cover.alt} widths={[480, 800, 1200, 1600, 1920]} sizes="(max-width: 1350px) calc(100vw - 48px), 1264px" format="avif" quality={77} priority />
+      <figcaption>
+        <strong>{data.cover.caption}</strong>
+        {data.mediaNote && <span>{data.mediaNote}</span>}
+      </figcaption>
+    </figure>
+
+    {data.sections.map((section) => (
+      <section class="case-section">
+        <div class="case-section-heading">
+          <h2>{section.title}</h2>
+          <p>{section.intro}</p>
+        </div>
+        {section.details.length > 0 && (
+          <dl class="case-details">
+            {section.details.map(({ title, description }) => <div><dt>{title}</dt><dd>{description}</dd></div>)}
+          </dl>
+        )}
+        {section.images.length > 0 && (
+          <div class="case-gallery" data-count={section.images.length}>
+            {section.images.map((visual) => (
+              <figure>
+                <Image src={visual.image} alt={visual.alt} widths={[480, 800, 1200, 1600]} sizes={section.images.length === 1 ? '(max-width: 1350px) calc(100vw - 48px), 1264px' : '(max-width: 720px) calc(100vw - 40px), (max-width: 1350px) 47vw, 624px'} format="avif" quality={76} loading="lazy" />
+                <figcaption>{visual.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+      </section>
+    ))}
+
+    <section class="case-package">
+      <div><h2>Release details</h2><p>{data.inclusions}</p></div>
+      {data.links.length > 0 && <ul role="list">{data.links.map(({ label, href }) => <li><a class="quiet-link" href={href}>{label} <span aria-hidden="true">↗</span></a></li>)}</ul>}
+    </section>
+  </article>
+</SiteLayout>
