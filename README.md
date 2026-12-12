@@ -4,7 +4,7 @@ Static Astro and TypeScript site. The first case study covers Devotia 3D’s Sty
 
 ## Run locally
 
-Use Node.js 24 and npm. From this directory:
+Use Node.js 24 and npm. Run these commands in this directory.
 
 ```powershell
 $env:ASTRO_TELEMETRY_DISABLED = '1'
@@ -29,7 +29,7 @@ Instrument Sans and Instrument Serif are self-hosted. Their SIL Open Font Licens
 
 ## Browser checks
 
-Start the local production preview first. On a workstation with Chrome installed:
+Start the local production preview first. Use the installed Chrome browser for these checks.
 
 ```powershell
 $env:PORTFOLIO_BROWSER_CHANNEL = 'chrome'

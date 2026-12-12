@@ -60,7 +60,17 @@ const { data } = Astro.props.project;
           <div class="case-gallery" data-count={section.images.length}>
             {section.images.map((visual) => (
               <figure>
-                <Image src={visual.image} alt={visual.alt} widths={[480, 800, 1200, 1600]} sizes={section.images.length === 1 ? '(max-width: 1350px) calc(100vw - 48px), 1264px' : '(max-width: 720px) calc(100vw - 40px), (max-width: 1350px) 47vw, 624px'} format="avif" quality={76} loading="lazy" />
+                <Image
+                  src={visual.image}
+                  alt={visual.alt}
+                  widths={[480, 672, 960, 1264, 1600]}
+                  sizes={section.images.length === 1
+                    ? '(max-width: 720px) calc(100vw - 36px), (max-width: 1350px) 92vw, 1264px'
+                    : '(max-width: 720px) calc(100vw - 36px), (max-width: 1350px) 46vw, 624px'}
+                  format="avif"
+                  quality={72}
+                  loading="lazy"
+                />
                 <figcaption>{visual.caption}</figcaption>
               </figure>
             ))}
