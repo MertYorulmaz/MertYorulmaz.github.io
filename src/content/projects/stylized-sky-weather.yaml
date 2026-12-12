@@ -33,16 +33,14 @@ sections:
       - title: Connect materials
         description: A Material Parameter Collection and material functions expose weather and time-of-day values so developers can make surfaces respond to snow, rain, wind and night.
   - title: Keeping rain in packaged builds
-    intro: The near and distant rain effects worked in the editor but were missing from a clean packaged build. Unreal’s packaging step had skipped the two Niagara assets that the plugin loaded on demand.
+    intro: Two rain effects worked in the Unreal Editor but disappeared in packaged Windows builds. The fix includes both effects during packaging and still loads them on demand.
     details:
-      - title: Options explored
-        description: Adding the effects to a project’s cook list restored rain but required extra setup. Eager loading in the plugin hit an assertion before Niagara was ready.
-      - title: Chosen fix
-        description: The plugin declares both effects as dependencies at cook time. Unreal includes them in the package, and the plugin still loads them on demand when the demo runs.
-      - title: My role
-        description: I developed Stylized Sky & Weather with AI assistance from Antigravity and published the initial pack on Fab under Devotia 3D.
+      - title: Packaging setup
+        description: An early workaround required changing each project’s cook settings. The fix makes the plugin declare both assets as dependencies during packaging.
       - title: Verification
-        description: On 10 December 2026, the 1.2.0 RC7 candidate passed clean Development and Shipping packaging on Win64 with Unreal Engine 5.8.4 and DX12. Both effects were included without extra cook directories. The Development demo logged zero missing-rain warnings.
+        description: Clean Win64 Development and Shipping builds of the 1.2.0 RC7 release candidate included both effects without extra project setup.
+  - title: My contributions
+    intro: I refined the Unreal Engine demo scenes, captured the product previews and published the first Fab release with a demo map and setup guide.
   - title: One sky across the day
     intro: Compare the Ringed Planet preset in daylight and after dark. The opening image shows the same preset at sunset. Day length, sun path and moon phases can be adjusted per scene.
     images:
@@ -68,4 +66,4 @@ sections:
         alt: Grid comparing Meadow, Pastel, Ringed Planet, Eclipse, Alien, and Twin Suns overhead skies.
         caption: The six worlds · Daytime
 inclusions: Fab lists the initial release on 5 December 2026 for Unreal Engine 5.8 and Windows. It includes the C++ plugin, a demo map with example materials and setup documentation. The packaging results above apply to the separate 1.2.0 RC7 development candidate.
-mediaNote: Unreal Engine development previews. The exact capture build is unverified. Environment, water and models are scene dressing.
+mediaNote: Development previews captured in Unreal Engine. Some moon textures and scene assets were created with generative AI. Water and environment models are shown as scene dressing.
