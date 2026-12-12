@@ -9,11 +9,11 @@ summary: An Unreal Engine plugin for controlling time of day, stylized skies and
 cover:
   image: ../../assets/weather/ringed-sunset.webp
   alt: Planetary rings cut through a violet sky above a low sun and its reflection in the lake.
-  caption: Ringed Planet · Sunset
+  caption: Ringed Planet · Sunset preview
 featuredImage:
   image: ../../assets/weather/ringed-night.webp
   alt: Blue planetary rings arc past a small moon in the night sky of the Ringed Planet preset.
-  caption: Ringed Planet · Night
+  caption: Ringed Planet · Night preview
 card:
   image: ../../assets/weather/meadow-day.webp
   alt: Clear blue sky above a lake and waterfall in the Meadow preset demo scene.
@@ -24,7 +24,7 @@ links:
     href: https://www.fab.com/listings/1f82c8d0-8fa2-4fca-92c0-b17fa55e361d
 sections:
   - title: From setup to gameplay
-    intro: I developed and published Stylized Sky & Weather under Devotia 3D. It gives level designers a place to start from a preset and gives gameplay developers a way to drive the same system from Blueprints.
+    intro: Level designers start with a preset in the editor. Gameplay developers can drive the same sky and weather system from Blueprints.
     details:
       - title: Configure a level
         description: Place the sky and weather actor in a level. Pick a world or preset, then adjust settings such as day length and weather from the Details panel.
@@ -32,6 +32,17 @@ sections:
         description: The Blueprint API exposes time, world, preset and weather changes, as well as lightning events. The plugin replicates time and weather for multiplayer projects.
       - title: Connect materials
         description: A Material Parameter Collection and material functions expose weather and time-of-day values so developers can make surfaces respond to snow, rain, wind and night.
+  - title: Keeping rain in packaged builds
+    intro: The near and distant rain effects worked in the editor but were missing from a clean packaged build. Unreal’s packaging step had skipped the two Niagara assets that the plugin loaded on demand.
+    details:
+      - title: Options explored
+        description: Adding the effects to a project’s cook list restored rain but required extra setup. Eager loading in the plugin hit an assertion before Niagara was ready.
+      - title: Chosen fix
+        description: The plugin declares both effects as dependencies at cook time. Unreal includes them in the package, and the plugin still loads them on demand when the demo runs.
+      - title: My role
+        description: I developed Stylized Sky & Weather with AI assistance from Antigravity and published the initial pack on Fab under Devotia 3D.
+      - title: Verification
+        description: On 10 December 2026, the 1.2.0 RC7 candidate passed clean Development and Shipping packaging on Win64 with Unreal Engine 5.8.4 and DX12. Both effects were included without extra cook directories. The Development demo logged zero missing-rain warnings.
   - title: One sky across the day
     intro: Compare the Ringed Planet preset in daylight and after dark. The opening image shows the same preset at sunset. Day length, sun path and moon phases can be adjusted per scene.
     images:
@@ -51,10 +62,10 @@ sections:
         alt: Falling snow and accumulating cover turn the slopes and trees white around a blue lake.
         caption: Snow · Surface accumulation
   - title: Sky presets in practice
-    intro: Six worlds and 23 presets take you from a clear meadow sky to eclipses, planetary rings and twin suns. Use a preset as a starting point and adjust the atmosphere from the actor.
+    intro: The Fab listing describes six worlds and 23 presets, from a clear meadow sky to eclipses, planetary rings and twin suns. Use a preset as a starting point and adjust the atmosphere from the actor.
     images:
       - image: ../../assets/weather/sky-worlds.webp
         alt: Grid comparing Meadow, Pastel, Ringed Planet, Eclipse, Alien, and Twin Suns overhead skies.
         caption: The six worlds · Daytime
-inclusions: The commercial release includes a C++ plugin, a demo map with example materials, and setup documentation. Fab lists Unreal Engine 5.8 and Windows support.
-mediaNote: These are Unreal Engine product captures. The environment, water and models are scene dressing and sit outside the package scope.
+inclusions: Fab lists the initial release on 5 December 2026 for Unreal Engine 5.8 and Windows. It includes the C++ plugin, a demo map with example materials and setup documentation. The packaging results above apply to the separate 1.2.0 RC7 development candidate.
+mediaNote: Unreal Engine development previews. The exact capture build is unverified. Environment, water and models are scene dressing.
