@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface FolderCard {
+  image: ImageMetadata;
+  alt: string;
+}
+
+interface Props {
+  href: string;
+  tag: string;
+  label: string;
+  meta: string;
+  summary: string;
+  accent: 'crimson' | 'azure' | 'amber';
+  cards: FolderCard[];
+}
+
+const { href, tag, label, meta, summary, accent, cards } = Astro.props;
+---
+
+<a class="studio-folder" href={href} data-accent={accent}>
+  <div class="folder-stage">
+    <div class="folder-glow" aria-hidden="true"></div>
+    <div class="folder-back">
+      <span class="folder-tab">{tag}</span>
+    </div>
+    <div class="folder-cards" data-count={cards.length} aria-hidden="true">
+      {cards.map((card, i) => (
+        <div class="folder-card" style={`--i: ${i};`}>
+          <Image
+            src={card.image}
+            alt={card.alt}
+            widths={[320, 520]}
+            sizes="(max-width: 720px) 44vw, 240px"
+            format="avif"
+            quality={72}
+            loading="eager"
+          />
+        </div>
+      ))}
+    </div>
+    <div class="folder-front">
+      <div class="folder-front-top">
+        <span class="folder-dot" aria-hidden="true"></span>
+        <span class="folder-meta">{meta}</span>
+      </div>
+      <div class="folder-front-bottom">
+        <h3 class="folder-title">{label}</h3>
+        <span class="folder-open">Open <span aria-hidden="true">→</span></span>
+      </div>
+    </div>
+  </div>
+  <p class="folder-caption">{summary}</p>
+</a>

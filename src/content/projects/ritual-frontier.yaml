@@ -1,0 +1,58 @@
+title: Ritual Frontier
+draft: false
+order: 3
+folderTag: 03 / GAME
+folderLabel: Ritual Frontier
+folderMeta: Action RPG Prototype · WIP
+folderAccent: amber
+folderCards:
+  - image: ../../assets/vfx/abyss-sky.jpg
+    alt: Glowing golden eclipse ring suspended over a reflective twilight lake with a sword-bearing hero.
+  - image: ../../assets/vfx/cosmic-rift.jpg
+    alt: Luminous cosmic rift suspended over a dark stone ruin and glowing twilight village.
+  - image: ../../assets/vfx/deadgate.jpg
+    alt: Horned obsidian gate erupting with jade-lit giant arms in a stylized open-world meadow.
+platform: Unreal Engine 5.8 · Win64
+brand: Independent · Devotia 3D
+release: In Active Development · 2026
+role: Project Owner · Systems & VFX Direction
+summary: A stylized fantasy open-world action RPG prototype for solo and 1–4 player co-op, serving as the live gameplay-camera testbed for RitualVFX.
+cover:
+  image: ../../assets/vfx/abyss-sky.jpg
+  alt: Stylised sword hero standing on a reflective twilight lake facing a glowing eclipse black hole over distant cliffs.
+  caption: Atmosphere & world-scale boss encounter look development in Unreal Engine 5.8
+featuredImage:
+  image: ../../assets/vfx/cosmic-rift.jpg
+  alt: Cosmic sky rift hovering over dark ruins and a twilight village in Unreal Engine 5.8.
+  caption: Ritual Frontier · Atmosphere & World Testbed
+card:
+  image: ../../assets/vfx/cosmic-rift.jpg
+  alt: Cosmic sky rift hovering over dark ruins and a twilight village in Unreal Engine 5.8.
+  caption: Ritual Frontier · Action RPG Prototype
+socialImage: /social/portfolio.jpg
+links:
+  - label: See RitualVFX Breakdown
+    href: https://www.artstation.com/artwork/EYb4JK
+  - label: Follow Progress on LinkedIn
+    href: https://www.linkedin.com/in/mertyorulmaz-dev/
+sections:
+  - title: Core gameplay loop & world scope
+    intro: Designed as a stylized fantasy open-world action RPG where exploration, camp preparation, and readable boss encounters feed directly into one another.
+    details:
+      - title: Open world & progression
+        description: Multi-biome valley combining resource gathering, four crafting stations, modular camp building, companion systems, six weapon families, and multi-phase boss fights.
+      - title: Persistence & multiplayer
+        description: Schema-versioned world saving preserves built structures, shared chests, and character gear. Local multiplayer validation verified responsive client-side dodge and hit feel under simulated latency.
+      - title: Live VFX & combat testbed
+        description: Every spell in RitualVFX is authored and judged directly inside Ritual Frontier's third-person gameplay camera so telegraphs, readability, and 60fps budgets hold under real combat motion.
+  - title: Atmosphere & visual exploration
+    intro: Early visual studies exploring high-contrast skies, twilight villages, and silhouette-first boss arenas without sacrificing frame rate.
+    images:
+      - image: ../../assets/vfx/cosmic-rift.jpg
+        alt: Radiant violet and cyan cosmic rift opening in the night sky above warm-lit village roofs.
+        caption: Cosmic Sky Rift · Twilight village & ruin staging
+      - image: ../../assets/vfx/second-moon-debris.jpg
+        alt: Glowing crimson moon fragments embedded in the arena floor forming cover against a red sky.
+        caption: Boss Arena · Dynamic cover debris during Second Moon phase
+inclusions: Unreleased prototype in active development on Unreal Engine 5.8 (DX12 SM6 with DX11 fallback). Developed using dual dedicated repositories for gameplay systems and modular VFX production with an AI-assisted workflow.
+mediaNote: Work-in-progress captures from Unreal Engine 5.8. Placeholder animations and audio are actively being iterated.

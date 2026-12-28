@@ -1,84 +1,132 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import StudioFolder from '../components/StudioFolder.astro';
+import LayerScrubber from '../components/LayerScrubber.astro';
 import { getPublishedProjects, projectUrl } from '../lib/projects';
 import { profile } from '../lib/profile';
+import showreelPosterSrc from '../assets/vfx/second-moon.jpg';
 
 const projects = await getPublishedProjects();
-const featured = projects[0];
-const featuredImage = featured && (featured.data.featuredImage ?? featured.data.cover);
-const description = 'Mert Yorulmaz is a software developer in Türkiye. View independent products, the Stylized Sky & Weather case study, and his CV.';
+const vfxProject = projects.find((p) => p.id === 'ritual-vfx');
+const breakdown = vfxProject?.data.layerBreakdown;
+const showreelPoster = await getImage({ src: showreelPosterSrc, width: 1280, format: 'avif', quality: 78 });
+const description =
+  'Mert Yorulmaz is an Unreal Engine Developer specializing in real-time VFX, stylized atmosphere systems, and UE5 plugins under Devotia 3D.';
 ---
 
 <SiteLayout title={`${profile.name} · ${profile.title}`} description={description}>
   <div class="wrap">
     <section class="hero" aria-labelledby="name">
       <div class="hero-copy">
-        <p class="eyebrow hero-role">{profile.title}</p>
+        <p class="eyebrow hero-role">
+          <span class="status-pulse" aria-hidden="true"></span>
+          Unreal Engine Developer · Real-Time VFX
+        </p>
         <h1 id="name">Mert <em>Yorulmaz</em></h1>
-        <p class="hero-intro">I build software for developers and publish independent products.</p>
+        <p class="hero-intro">
+          Building stylized real-time VFX, custom HLSL shaders, and commercial Unreal Engine 5 plugins under Devotia 3D, engineered for combat readability and strict GPU budgets.
+        </p>
         <div class="hero-actions">
-          <a class="button" href="#work">See my work <span aria-hidden="true">↓</span></a>
-          <a class="quiet-link" href={profile.cv}>View CV <span aria-hidden="true">↗</span></a>
+          <a class="button" href="#folders">Explore Folders <span aria-hidden="true">↓</span></a>
+          <a class="button-ghost" href={profile.cv}>Download CV (EN) <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-socials">
+          <a class="quiet-link" href={profile.artStation}>ArtStation <span aria-hidden="true">↗</span></a>
+          <a class="quiet-link" href={profile.linkedIn}>LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="quiet-link" href={profile.gitHub}>GitHub <span aria-hidden="true">↗</span></a>
+          <a class="quiet-link" href={profile.fab}>Fab Store <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      {featured && featuredImage && (
-        <figure class="hero-figure">
-          <a href={projectUrl(featured.id)} class="hero-photo" aria-label={`Read the ${featured.data.title} case study`}>
-            <Image src={featuredImage.image} alt={featuredImage.alt} widths={[480, 800, 1200, 1600]} sizes="(max-width: 720px) calc(100vw - 58px), (max-width: 1350px) 53vw, 730px" format="avif" quality={76} priority />
-          </a>
-          <figcaption>
-            <span>{featured.data.title}</span>
-            <span>{featuredImage.caption}</span>
-          </figcaption>
-        </figure>
-      )}
+
+      <figure class="reel-frame">
+        <div class="reel-screen" data-reel-box data-video-card>
+          <video
+            data-smart-video
+            src="/media/showreel.mp4"
+            poster={showreelPoster.src}
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-label="57-second Unreal Engine 5.8 Real-Time VFX Showreel"
+          ></video>
+          <button type="button" class="reel-overlay" data-reel-trigger aria-label="Play 57s VFX Showreel with audio">
+            <span class="reel-play-pill">
+              <span aria-hidden="true">▶</span>
+              <span>Play 57s VFX Showreel</span>
+            </span>
+          </button>
+        </div>
+        <figcaption class="reel-caption">
+          <span><strong>Real-Time VFX Showreel</strong> · Unreal Engine 5.8 Gameplay Camera</span>
+          <code>0.4–1.6 ms GPU · 1080p Epic</code>
+        </figcaption>
+      </figure>
     </section>
 
-    {projects.length > 0 && (
-      <section class="work-section" id="work" aria-labelledby="work-heading">
-        <h2 id="work-heading">Selected work</h2>
-        <div class="work-list">
-          {projects.map(({ id, data }) => (
-            <article class="project-card">
-              <div class="card-photo">
-                <Image src={data.card.image} alt={data.card.alt} widths={[480, 800, 1200, 1600]} sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1350px) 54vw, 737px" format="avif" quality={75} loading="lazy" />
-              </div>
-              <div class="card-copy">
-                <header>
-                  <p class="eyebrow">{data.brand} <span aria-hidden="true">/</span> {data.platform}</p>
-                  <h3>{data.title}</h3>
-                  <p>{data.summary}</p>
-                </header>
-                <div class="card-actions">
-                  <a class="card-primary" href={projectUrl(id)}>Read the case study <span aria-hidden="true">↗</span></a>
-                  {data.links[0] && <a class="quiet-link" href={data.links[0].href}>{data.links[0].label} <span aria-hidden="true">↗</span></a>}
-                </div>
-              </div>
-            </article>
-          ))}
+    <section class="folders-section" id="folders" aria-labelledby="folders-heading">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow accent-text">Interactive Archive</p>
+          <h2 id="folders-heading">Selected work</h2>
         </div>
-      </section>
+        <p class="section-hint">
+          Hover any studio folder to fan out real-time captures, or click to inspect full videos, GPU profiling, and breakdowns.
+        </p>
+      </div>
+
+      <div class="folder-dock">
+        {projects.map(({ id, data }) => (
+          <StudioFolder
+            href={projectUrl(id)}
+            tag={data.folderTag}
+            label={data.folderLabel}
+            meta={data.folderMeta}
+            summary={data.summary}
+            accent={data.folderAccent}
+            cards={data.folderCards}
+          />
+        ))}
+      </div>
+    </section>
+
+    {breakdown && (
+      <LayerScrubber
+        id="breakdown"
+        title={breakdown.title}
+        intro={breakdown.intro}
+        steps={breakdown.steps}
+      />
     )}
 
     <section class="about" id="about" aria-labelledby="about-heading">
       <div class="about-intro">
+        <p class="eyebrow accent-text">Profile & Stack</p>
         <h2 id="about-heading">About</h2>
-        <p>I’m a software developer based in Türkiye. I work on independent products and real-time systems, with experience taking a developer tool through to a commercial release.</p>
-        <p>I’m open to software development roles in Türkiye and on remote teams.</p>
+        <p>
+          I’m an Unreal Engine developer based in Türkiye, studying Digital Game Design at Eastern Mediterranean University (expected graduation June 2027). Under Devotia 3D, I published Stylized Sky & Weather on Epic Games’ Fab and build real-time VFX systems for my action RPG prototype, Ritual Frontier.
+        </p>
+        <p>
+          I focus on readable combat silhouettes, modular shader and Niagara architecture, and measurable GPU optimization. Open to junior Unreal Engine, Technical Artist, and Real-Time VFX roles (remote or in Türkiye).
+        </p>
+        <ul class="stack-pills" aria-label="Core technologies">
+          {profile.coreStack.map((item) => <li>{item}</li>)}
+        </ul>
       </div>
+
       <div class="about-details">
         <div>
           <h3 class="eyebrow">Experience</h3>
-          <p><strong>Independent Software Developer</strong><br />Devotia 3D · October 2026–present</p>
+          <p><strong>Independent Unreal Engine Developer</strong><br />Devotia 3D · October 2026 – Present</p>
         </div>
         <div>
           <h3 class="eyebrow">Education</h3>
-          <p><strong>Eastern Mediterranean University</strong><br />Digital Game Design<br />Expected graduation June 2027</p>
+          <p><strong>Eastern Mediterranean University</strong><br />B.A. in Digital Game Design · Expected June 2027</p>
         </div>
         <div class="about-cv" aria-label="CV downloads" role="group">
-          <a class="quiet-link" href={profile.cv} download>English CV <span aria-hidden="true">↓</span></a>
-          <a class="quiet-link" href={profile.cvTr} download lang="tr">Türkçe CV <span aria-hidden="true">↓</span></a>
+          <a class="button" href={profile.cv} download>English CV <span aria-hidden="true">↓</span></a>
+          <a class="button-ghost" href={profile.cvTr} download lang="tr">Türkçe CV <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>

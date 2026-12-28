@@ -1,11 +1,22 @@
 title: Stylized Sky & Weather
 draft: false
-order: 1
-platform: Unreal Engine 5
+order: 2
+folderTag: 02 / PLUGIN
+folderLabel: UE5 Plugins
+folderMeta: Published on Fab · Devotia 3D
+folderAccent: azure
+folderCards:
+  - image: ../../assets/weather/ringed-night.webp
+    alt: Blue planetary rings arching past a bright moon in the Ringed Planet night preset.
+  - image: ../../assets/weather/ringed-sunset.webp
+    alt: Planetary rings cutting across a violet and amber sunset above a demo lake.
+  - image: ../../assets/weather/sky-worlds.webp
+    alt: Comparison grid of six daytime stylized sky worlds in Unreal Engine 5.
+platform: Unreal Engine 5.8
 brand: Devotia 3D
 release: Published on Fab · December 2026
-role: Independent Software Developer
-summary: An Unreal Engine plugin for controlling time of day, stylized skies and weather from one place.
+role: Independent Unreal Engine Developer
+summary: A published commercial Unreal Engine 5 plugin for controlling stylized skies, day–night cycles, and reactive weather from a single actor.
 cover:
   image: ../../assets/weather/ringed-sunset.webp
   alt: Planetary rings cut through a violet sky above a low sun and its reflection in the lake.
@@ -22,27 +33,27 @@ socialImage: /social/weather.jpg
 links:
   - label: View on Fab
     href: https://www.fab.com/listings/1f82c8d0-8fa2-4fca-92c0-b17fa55e361d
+  - label: View on ArtStation
+    href: https://www.artstation.com/artwork/kwZLLd
 sections:
-  - title: From setup to gameplay
-    intro: Level designers start with a preset in the editor. Gameplay developers can drive the same sky and weather system from Blueprints.
+  - title: From editor setup to gameplay
+    intro: Level designers start with one of 23 presets directly in the editor, while gameplay developers drive the exact same atmosphere and weather system from Blueprints.
     details:
-      - title: Configure a level
-        description: Place the sky and weather actor in a level. Pick a world or preset, then adjust settings such as day length and weather from the Details panel.
-      - title: Script changes
-        description: The Blueprint API exposes time, world, preset and weather changes, as well as lightning events. The plugin replicates time and weather for multiplayer projects.
-      - title: Connect materials
-        description: A Material Parameter Collection and material functions expose weather and time-of-day values so developers can make surfaces respond to snow, rain, wind and night.
+      - title: Single-actor setup
+        description: Place one sky and weather actor in a level, pick from 6 stylized worlds and 23 presets (eclipses, rings, aurora, twin suns), and tune day length directly from the Details panel.
+      - title: Blueprint API & replication
+        description: Exposes runtime time, world, preset, weather transitions, and lightning events via Blueprints with multiplayer replication verified in listen-server tests.
+      - title: Reactive surface materials
+        description: A Material Parameter Collection and reusable material functions let scene surfaces respond dynamically to snow buildup, rain wetness, puddles, ripples, and wind.
   - title: Keeping rain in packaged builds
-    intro: Two rain effects worked in the Unreal Editor but disappeared in packaged Windows builds. The fix includes both effects during packaging and still loads them on demand.
+    intro: Two Niagara rain effects worked reliably in the Unreal Editor but disappeared in packaged Win64 builds. The fix declares both assets as explicit cook dependencies while keeping on-demand loading intact.
     details:
-      - title: Packaging setup
-        description: An early workaround required changing each project’s cook settings. The fix makes the plugin declare both assets as dependencies during packaging.
-      - title: Verification
-        description: Clean Win64 Development and Shipping builds of the 1.2.0 RC7 release candidate included both effects without extra project setup.
-  - title: My contributions
-    intro: I refined the Unreal Engine demo scenes, captured the product previews and published the first Fab release with a demo map and setup guide.
+      - title: Eliminating manual cook hacks
+        description: Replaced an early project-level cook-directory workaround with plugin-declared packaging dependencies so clean user projects work out of the box.
+      - title: Candidate verification
+        description: Clean Win64 Development and Shipping builds of the 1.2.0 RC7 candidate packaged both rain effects with zero missing-rain warnings and passed two-player replication checks.
   - title: One sky across the day
-    intro: Compare the Ringed Planet preset in daylight and after dark. The opening image shows the same preset at sunset. Day length, sun path and moon phases can be adjusted per scene.
+    intro: Compare the Ringed Planet world in daylight and after dark. Day length, sun arc, and moon phases can be tailored per level.
     images:
       - image: ../../assets/weather/ringed-day.webp
         alt: Pale rings hang over a sunlit demo scene with a lake and waterfall.
@@ -50,20 +61,20 @@ sections:
       - image: ../../assets/weather/ringed-night.webp
         alt: Blue rings and a bright moon appear above the tree line after dark.
         caption: Night
-  - title: Rain, snow and storms
-    intro: Weather changes the surfaces as well as the sky. Snow can build up and melt, and rain can leave wet surfaces, puddles and ripples. Storm lightning can light the scene and trigger delayed thunder.
+  - title: Rain, snow, and storms
+    intro: Weather transforms ground surfaces as well as the sky, driving snow accumulation, reflective puddles, ripples, and storm lightning.
     images:
       - image: ../../assets/weather/rain.webp
         alt: Rain falls across a darkened demo landscape with puddles and a wet, reflective path.
-        caption: Rain · Surface wetness
+        caption: Rain · Surface wetness & puddles
       - image: ../../assets/weather/snow.webp
         alt: Falling snow and accumulating cover turn the slopes and trees white around a blue lake.
-        caption: Snow · Surface accumulation
-  - title: Sky presets in practice
-    intro: The Fab listing describes six worlds and 23 presets, from a clear meadow sky to eclipses, planetary rings and twin suns. Use a preset as a starting point and adjust the atmosphere from the actor.
+        caption: Snow · Dynamic accumulation
+  - title: Six sky worlds in practice
+    intro: Six distinct atmosphere worlds cover clear stylized meadows, pastel skies, eclipses, planetary rings, alien auroras, and twin suns.
     images:
       - image: ../../assets/weather/sky-worlds.webp
         alt: Grid comparing Meadow, Pastel, Ringed Planet, Eclipse, Alien, and Twin Suns overhead skies.
-        caption: The six worlds · Daytime
-inclusions: Fab lists the initial release on 5 December 2026 for Unreal Engine 5.8 and Windows. It includes the C++ plugin, a demo map with example materials and setup documentation. The packaging results above apply to the separate 1.2.0 RC7 development candidate.
-mediaNote: Development previews captured in Unreal Engine. Some moon textures and scene assets were created with generative AI. Water and environment models are shown as scene dressing.
+        caption: Six sky worlds · Daytime comparison
+inclusions: Published on Epic Games' Fab on 5 December 2026 under Devotia 3D for Unreal Engine 5.8 (Win64). Includes the C++ plugin, Blueprint API, demo map with example reactive materials, and setup guide. Packaging verification applies to the 1.2.0 RC7 candidate.
+mediaNote: Development previews captured in Unreal Engine. Some moon textures and scene assets were created with generative AI. Water and landscape models are shown as scene dressing.

@@ -1,0 +1,148 @@
+title: RitualVFX · Real-Time VFX
+draft: false
+order: 1
+folderTag: 01 / VFX
+folderLabel: Real-Time VFX
+folderMeta: 6 Effects · 0.4–1.6 ms GPU
+folderAccent: crimson
+folderCards:
+  - image: ../../assets/vfx/sunless-warrior.jpg
+    alt: Giant ink warrior rising beneath a black solar eclipse in a two-tone paper and ink world.
+  - image: ../../assets/vfx/second-moon.jpg
+    alt: Colossal moon opening a crimson eye behind volumetric red clouds above a dark valley.
+  - image: ../../assets/vfx/glass-world.jpg
+    alt: Daytime sky shattering into reflective glass shards revealing a ringed starry cosmos.
+  - image: ../../assets/vfx/puppeteer.jpg
+    alt: Giant black lacquer hands descending from sunset clouds with glowing crimson threads.
+platform: Unreal Engine 5.8
+brand: Ritual Frontier / Devotia 3D
+release: Real-Time VFX Library · 2026
+role: Creative & Technical Direction · UE5 VFX
+summary: World-scale boss ultimates and 5-element melee combat VFX running live from the gameplay camera under strict 1080p Epic GPU budgets.
+heroVideo: /media/showreel.mp4
+cover:
+  image: ../../assets/vfx/second-moon.jpg
+  alt: The Second Moon boss ultimate opening a glowing crimson eye behind volumetric clouds in Unreal Engine 5.8.
+  caption: 57s Real-Time VFX Showreel · Captured straight from the UE 5.8 gameplay camera
+featuredImage:
+  image: ../../assets/vfx/second-moon.jpg
+  alt: The Second Moon boss ultimate opening a glowing crimson eye behind volumetric clouds in Unreal Engine 5.8.
+  caption: Unreal Engine 5.8 · Gameplay Camera · 0.4–1.6 ms GPU
+card:
+  image: ../../assets/vfx/second-moon.jpg
+  alt: The Second Moon boss ultimate opening a glowing crimson eye behind volumetric clouds in Unreal Engine 5.8.
+  caption: RitualVFX · Unreal Engine 5.8
+socialImage: /social/portfolio.jpg
+links:
+  - label: View on ArtStation
+    href: https://www.artstation.com/artwork/EYb4JK
+  - label: Watch on LinkedIn
+    href: https://www.linkedin.com/feed/update/urn:li:activity:7543078119470002176/
+clips:
+  - id: second-moon
+    title: The Second Moon
+    tag: Boss Ultimate
+    gpuCost: "+1.6 ms avg · 14.2 ms peak"
+    summary: A second moon parts volumetric crimson clouds, opens its eye, cracks into falling debris that forms physical cover, then sweeps the arena with a gaze.
+    note: Rebuilt fallen debris meshes from 40K-tri rocks to 3K–4K procedural pebbles, dropping peak frame cost from 27.4 ms to 14.2 ms.
+    video: /media/second-moon.mp4
+    poster: ../../assets/vfx/second-moon.jpg
+    alt: The Second Moon boss ultimate with glowing red volumetric clouds and a giant eye in the sky.
+  - id: sunless
+    title: The Day Without a Sun
+    tag: World-Shift Ultimate
+    gpuCost: "+0.80 ms avg"
+    summary: A bite-by-bite solar eclipse drains color into a two-tone paper and ink world before golden sunlight burns the paper layer away over 5.8 seconds.
+    note: Rejected an early sliding disc pass and extended arrival (4.6s) and burn-away (5.8s) timing for combat readability.
+    video: /media/sunless.mp4
+    poster: ../../assets/vfx/sunless-warrior.jpg
+    alt: Giant ink silhouette beneath a black solar eclipse in a monochrome paper-and-ink valley.
+  - id: deadgate
+    title: Gate of the Dead
+    tag: Gameplay Spell
+    gpuCost: "+1.18 ms avg"
+    summary: A 26-meter horned gate rises while five giant arms push open the doors, crawl and chase the target, drag them inside, bang three times from within, and shatter.
+    note: Cut translucent overdraw with octagonal particle silhouettes and a lighter dust emitter for the combat variant.
+    video: /media/deadgate.mp4
+    poster: ../../assets/vfx/deadgate.jpg
+    alt: Towering obsidian gate with jade-lit giant skeletal arms reaching into a twilight meadow.
+  - id: puppeteer
+    title: The Puppeteer
+    tag: Gameplay Spell
+    gpuCost: "+0.65 ms avg"
+    summary: Nine-meter jointed black lacquer and gold hands descend from the clouds, extending crimson threads that suspend, whip, and snap the enemy.
+    note: Designed around quiet overhead anticipation so thread silhouettes read cleanly against dusk clouds.
+    video: /media/puppeteer.mp4
+    poster: ../../assets/vfx/puppeteer.jpg
+    alt: Two giant jointed black and gold hands hanging crimson laser-like threads over a dark arena.
+  - id: glass-world
+    title: Glass World
+    tag: Player & Boss Spell
+    gpuCost: "+0.82 ms avg"
+    summary: A strike into empty air fractures the viewport into reflective glass shards, revealing a ringed starry cosmos behind the sky before reassembling.
+    note: One-sided sky fracture geometry preserves clean gameplay visibility from behind the target.
+    video: /media/glass-world.mp4
+    poster: ../../assets/vfx/glass-world.jpg
+    alt: Shattering sky shards revealing a purple ringed planet and starfield behind a grassy hillside.
+  - id: sword-blink
+    title: Sword Chain & Blink
+    tag: 5-Element Melee Set
+    gpuCost: "+0.40 ms avg"
+    summary: Everyday five-element melee slashes with crossing secondary arcs, lingering air lines, and a C++ ghost dash layer that dissolves into embers.
+    note: Redrawn twice after frame-by-frame anime action readability studies; every layer toggles independently for profiling.
+    video: /media/sword-blink.mp4
+    poster: ../../assets/vfx/sword.jpg
+    alt: Dual-tone violet and white stylized sword slash arc curving in mid-swing in Unreal Engine 5.8.
+optimization:
+  title: Cutting peak GPU frame time by 48%
+  summary: During The Second Moon debris phase, four overlapping spawns pushed worst-case frame time to 27.4 ms at 1080p Epic. Layer-by-layer profiling proved smoke was not the culprit; the debris Niagara emitter was instancing 40K-triangle rock meshes.
+  beforeLabel: Original 40K-tri rock debris (worst frame)
+  beforeMs: 27.4
+  afterLabel: 3K–4K procedural pebbles (worst frame)
+  afterMs: 14.2
+  note: Measured at 1080p Epic preset on RTX 5070 Laptop GPU in Unreal Engine 5.8 using automated layercost profiling.
+layerBreakdown:
+  title: One heavy cut, layer by layer
+  intro: Scrub through the exact same frame 0.18 seconds into a heavy melee swing. Each layer toggles independently so silhouette, readability, and GPU cost can be profiled in isolation.
+  steps:
+    - label: "0 · Base"
+      caption: Base character animation only, zero VFX enabled.
+      image: ../../assets/vfx/layer0.jpg
+      alt: Base melee animation frame 0.18 seconds into the swing with no visual effects.
+    - label: "1 · Primary Arc"
+      caption: Primary dual-color leaf slash mesh driven by time curve.
+      image: ../../assets/vfx/layer1.jpg
+      alt: Sword swing with primary dual-color stylized slash ribbon enabled.
+    - label: "2 · Cross Cut"
+      caption: Secondary crossing arc in contrasting accent color for sharper silhouette.
+      image: ../../assets/vfx/layer2.jpg
+      alt: Sword swing with secondary crossing slash arc layered over the primary cut.
+    - label: "3 · Air Lines"
+      caption: Lingering directional motion lines hanging along the swing path.
+      image: ../../assets/vfx/layer3.jpg
+      alt: Sword swing showing lingering speed lines and hanging ribbons in the air.
+    - label: "4 · Particles & Light"
+      caption: Niagara sparks, ground dust bursts, and dynamic local impact lighting.
+      image: ../../assets/vfx/layer4.jpg
+      alt: Sword swing with Niagara sparks, kicked-up dust, and local glowing illumination.
+    - label: "5 · Final Hit"
+      caption: Complete composite with enemy hit impact flash at +0.40 ms average GPU cost.
+      image: ../../assets/vfx/layer5.jpg
+      alt: Final composite frame of the heavy sword slash connecting with the enemy target.
+sections:
+  - title: Architecture & workflow transparency
+    intro: Every effect is authored as a time-pure data asset (URVFXEffect) combining 44 Niagara systems, raymarched HLSL sky and volumetric shaders, and procedural meshes so slow-motion, scrubbing, and multiplayer clients stay deterministic.
+    details:
+      - title: My role & direction
+        description: Creative and visual direction, reference analysis, anime readability pivot, strict quality rejections (re-briefing eclipse timing, sword silhouettes, and volumetric clouds), gameplay-camera review, and GPU performance gates.
+      - title: AI-assisted production pipeline
+        description: Built with an AI-assisted coding and asset workflow (Claude Code for C++/HLSL/Niagara scaffolding, Tripo for demo characters, and ElevenLabs recordings mixed through a custom audio pipeline) under my direct review and acceptance criteria.
+    images:
+      - image: ../../assets/vfx/sunless-paper.jpg
+        alt: Two-tone monochrome paper and ink world state under a black eclipse sun.
+        caption: The Day Without a Sun · Paper & ink world state
+      - image: ../../assets/vfx/sunless-burn.jpg
+        alt: Golden sunlight burning away the monochrome paper layer back into daylight.
+        caption: The Day Without a Sun · 5.8s golden burn-away transition
+inclusions: All captures are real-time Unreal Engine 5.8 gameplay-camera footage at 1080p Epic (RTX 5070 Laptop) with zero pre-rendered compositing. The demo hero uses the Epic Games mannequin skeleton.
+mediaNote: Hover any clip to preview silently, or click play for full audio. Built for the unreleased prototype Ritual Frontier.

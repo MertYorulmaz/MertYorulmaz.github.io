@@ -1,7 +1,8 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import LayerScrubber from '../../components/LayerScrubber.astro';
 import { getPublishedProjects } from '../../lib/projects';
 import { profile } from '../../lib/profile';
 import '../../styles/case-study.css';
@@ -16,11 +17,19 @@ interface Props {
 }
 
 const { data } = Astro.props.project;
+const heroPoster = data.heroVideo
+  ? await getImage({ src: data.cover.image, width: 1280, format: 'avif', quality: 78 })
+  : null;
+
+const clipPosters = await Promise.all(
+  data.clips.map((c) => getImage({ src: c.poster, width: 960, format: 'avif', quality: 74 }))
+);
 ---
 
 <SiteLayout title={`${data.title} · ${profile.name}`} description={data.summary} type="article" image={data.socialImage} imageAlt={`${data.title} portfolio preview`}>
   <article class="wrap case">
-    <a class="back-link quiet-link" href="/#work"><span aria-hidden="true">←</span> Selected work</a>
+    <a class="back-link" href="/#folders"><span aria-hidden="true">←</span> Back to studio folders</a>
+
     <header class="case-heading">
       <div>
         <p class="eyebrow case-release">{data.release}</p>
@@ -29,8 +38,8 @@ const { data } = Astro.props.project;
       </div>
       <div class="case-meta">
         <dl>
-          <div><dt>Platform</dt><dd>{data.platform}</dd></div>
-          <div><dt>Publisher</dt><dd>{data.brand}</dd></div>
+          <div><dt>Engine</dt><dd>{data.platform}</dd></div>
+          <div><dt>Label</dt><dd>{data.brand}</dd></div>
           <div><dt>Role</dt><dd>{data.role}</dd></div>
         </dl>
         {data.links[0] && <a class="button" href={data.links[0].href}>{data.links[0].label} <span aria-hidden="true">↗</span></a>}
@@ -38,12 +47,98 @@ const { data } = Astro.props.project;
     </header>
 
     <figure class="case-cover">
-      <Image src={data.cover.image} alt={data.cover.alt} widths={[480, 800, 1200, 1600, 1920]} sizes="(max-width: 1350px) calc(100vw - 48px), 1264px" format="avif" quality={77} priority />
+      {data.heroVideo && heroPoster ? (
+        <video
+          data-smart-video
+          src={data.heroVideo}
+          poster={heroPoster.src}
+          controls
+          playsinline
+          preload="none"
+          aria-label={data.cover.alt}
+        ></video>
+      ) : (
+        <Image src={data.cover.image} alt={data.cover.alt} widths={[480, 800, 1200, 1600, 1920]} sizes="(max-width: 1350px) calc(100vw - 48px), 1264px" format="avif" quality={77} priority />
+      )}
       <figcaption>
         <strong>{data.cover.caption}</strong>
         {data.mediaNote && <span>{data.mediaNote}</span>}
       </figcaption>
     </figure>
+
+    {data.clips.length > 0 && (
+      <section class="clips-section" aria-labelledby="clips-heading">
+        <p class="eyebrow accent-text">In-Engine Gameplay Captures</p>
+        <h2 id="clips-heading">Individual VFX showcase</h2>
+        <p class="clips-sub">Hover any effect to preview silently in motion, or click play for full in-engine audio sync. Every cost is measured at 1080p Epic.</p>
+        <div class="clips-grid">
+          {data.clips.map((clip, idx) => (
+            <article class="clip-card" id={clip.id} data-video-card>
+              <div class="clip-media">
+                <video
+                  data-smart-video
+                  src={clip.video}
+                  poster={clipPosters[idx].src}
+                  controls
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  aria-label={clip.alt}
+                ></video>
+              </div>
+              <div class="clip-body">
+                <div class="clip-top">
+                  <span class="clip-tag">{clip.tag}</span>
+                  <span class="clip-gpu">{clip.gpuCost}</span>
+                </div>
+                <h3>{clip.title}</h3>
+                <p>{clip.summary}</p>
+                {clip.note && <p class="clip-note">{clip.note}</p>}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {data.optimization && (
+      <section class="opt-card" aria-labelledby="opt-heading">
+        <div>
+          <p class="eyebrow accent-text">GPU Profiling Case Study</p>
+          <h2 id="opt-heading">{data.optimization.title}</h2>
+          <p>{data.optimization.summary}</p>
+        </div>
+        <div class="opt-bars">
+          <div>
+            <div class="opt-row-head">
+              <span>{data.optimization.beforeLabel}</span>
+              <strong>{data.optimization.beforeMs} ms</strong>
+            </div>
+            <div class="opt-track"><div class="opt-fill is-before" style="inline-size: 100%;"></div></div>
+          </div>
+          <div>
+            <div class="opt-row-head">
+              <span>{data.optimization.afterLabel}</span>
+              <strong>{data.optimization.afterMs} ms (-48%)</strong>
+            </div>
+            <div class="opt-track">
+              <div class="opt-fill is-after" style={`inline-size: ${Math.round((data.optimization.afterMs / data.optimization.beforeMs) * 100)}%;`}></div>
+            </div>
+          </div>
+          <p class="opt-note">{data.optimization.note}</p>
+        </div>
+      </section>
+    )}
+
+    {data.layerBreakdown && (
+      <LayerScrubber
+        id="case-breakdown"
+        title={data.layerBreakdown.title}
+        intro={data.layerBreakdown.intro}
+        steps={data.layerBreakdown.steps}
+      />
+    )}
 
     {data.sections.map((section) => (
       <section class="case-section">
@@ -68,7 +163,7 @@ const { data } = Astro.props.project;
                     ? '(max-width: 720px) calc(100vw - 36px), (max-width: 1350px) 92vw, 1264px'
                     : '(max-width: 720px) calc(100vw - 36px), (max-width: 1350px) 46vw, 624px'}
                   format="avif"
-                  quality={72}
+                  quality={74}
                   loading="lazy"
                 />
                 <figcaption>{visual.caption}</figcaption>
@@ -80,8 +175,14 @@ const { data } = Astro.props.project;
     ))}
 
     <section class="case-package">
-      <div><h2>Release details</h2><p>{data.inclusions}</p></div>
-      {data.links.length > 0 && <ul role="list">{data.links.map(({ label, href }) => <li><a class="quiet-link" href={href}>{label} <span aria-hidden="true">↗</span></a></li>)}</ul>}
+      <div><h2>Release & technical notes</h2><p>{data.inclusions}</p></div>
+      {data.links.length > 0 && (
+        <ul role="list">
+          {data.links.map(({ label, href }) => (
+            <li><a class="quiet-link" href={href}>{label} <span aria-hidden="true">↗</span></a></li>
+          ))}
+        </ul>
+      )}
     </section>
   </article>
 </SiteLayout>

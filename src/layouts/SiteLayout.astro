@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import { profile } from '../lib/profile';
 import '../styles/global.css';
 
@@ -12,7 +13,7 @@ interface Props {
 }
 
 const {
-  title, description, image = profile.socialImage, imageAlt = 'Mert Yorulmaz portfolio',
+  title, description, image = profile.socialImage, imageAlt = 'Mert Yorulmaz · Unreal Engine & Real-Time VFX portfolio',
   type = 'website', index = true,
 } = Astro.props;
 const canonical = index && Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
@@ -25,7 +26,7 @@ const socialImage = Astro.site ? new URL(image, Astro.site).href : image;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f4f2e8" />
+    <meta name="theme-color" content="#08090e" />
     {canonical ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -39,33 +40,210 @@ const socialImage = Astro.site ? new URL(image, Astro.site).href : image;
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <title>{title}</title>
+    <ClientRouter />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header wrap">
-      <a class="mark" href="/" aria-label="MY, Mert Yorulmaz home">MY<span aria-hidden="true">.</span></a>
-      <nav aria-label="Main navigation">
-        <a href="/#work">Work</a>
-        <a href="/#about">About</a>
-        <a href="#contact">Contact</a>
-        <a class="nav-cv" href={profile.cv}>CV <span aria-hidden="true">↗</span></a>
-      </nav>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="mark" href="/" aria-label="MY, Mert Yorulmaz home">MY<span aria-hidden="true">.</span></a>
+        <nav aria-label="Main navigation">
+          <a href="/#folders">Projects</a>
+          <a href="/#breakdown">Breakdown</a>
+          <a href="/#about">About</a>
+          <a href="#contact">Contact</a>
+          <a class="nav-cv" href={profile.cv}>CV <span aria-hidden="true">↗</span></a>
+          <button type="button" class="sfx-toggle" data-sfx-toggle aria-pressed="false" title="Toggle subtle UI sound effects">
+            <span class="sfx-dot" aria-hidden="true"></span>
+            <span data-sfx-label>SFX Off</span>
+          </button>
+        </nav>
+      </div>
     </header>
     <main id="main" tabindex="-1"><slot /></main>
     <footer class="site-footer" id="contact" aria-labelledby="contact-heading">
       <div class="wrap footer-body">
         <div>
-          <h2 id="contact-heading">Get in touch</h2>
-          <p>Reach me on LinkedIn for software roles and collaborations.</p>
+          <p class="eyebrow accent-text">Available · Remote & Türkiye</p>
+          <h2 id="contact-heading">Let’s build something real-time</h2>
+          <p>Open to junior Unreal Engine, Technical Artist, and Real-Time VFX roles. Reach out on LinkedIn or by email.</p>
+          <a class="footer-mail" href={`mailto:${profile.email}`}>{profile.email}</a>
         </div>
         <ul class="footer-links" role="list">
           <li><a href={profile.linkedIn}>LinkedIn <span aria-hidden="true">↗</span></a></li>
-          <li><a href={profile.gitHub}>GitHub <span aria-hidden="true">↗</span></a></li>
           <li><a href={profile.artStation}>ArtStation <span aria-hidden="true">↗</span></a></li>
-          <li><a href={profile.cv}>English CV <span aria-hidden="true">↗</span></a></li>
+          <li><a href={profile.gitHub}>GitHub <span aria-hidden="true">↗</span></a></li>
+          <li><a href={profile.fab}>Fab Store · Devotia 3D <span aria-hidden="true">↗</span></a></li>
+          <li><a href={profile.cv}>English CV (PDF) <span aria-hidden="true">↗</span></a></li>
         </ul>
       </div>
-      <div class="wrap footer-end"><span>{profile.name}</span><a href="/">Home <span aria-hidden="true">↑</span></a></div>
+      <div class="wrap footer-end">
+        <span>{profile.name} · Unreal Engine 5 & Real-Time VFX</span>
+        <a href="#main">Top <span aria-hidden="true">↑</span></a>
+      </div>
     </footer>
+
+    <script>
+      const sfxState = { enabled: false, ctx: null as AudioContext | null };
+
+      function playTone(freqStart: number, freqEnd: number, duration = 0.045, gainVal = 0.03) {
+        if (!sfxState.enabled) return;
+        try {
+          const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+          if (!AC) return;
+          if (!sfxState.ctx) sfxState.ctx = new AC();
+          const ctx = sfxState.ctx;
+          if (ctx.state === 'suspended') ctx.resume();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          const now = ctx.currentTime;
+          osc.frequency.setValueAtTime(freqStart, now);
+          osc.frequency.exponentialRampToValueAtTime(freqEnd, now + duration);
+          gain.gain.setValueAtTime(gainVal, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration);
+        } catch {
+          // Audio blocked or unsupported
+        }
+      }
+
+      function initInteractiveUI() {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // 1. Optional UI Sound toggle
+        const toggle = document.querySelector<HTMLButtonElement>('[data-sfx-toggle]');
+        const toggleLabel = document.querySelector<HTMLElement>('[data-sfx-label]');
+        if (toggle && !toggle.dataset.bound) {
+          toggle.dataset.bound = '1';
+          const syncBtn = () => {
+            toggle.setAttribute('aria-pressed', String(sfxState.enabled));
+            toggle.classList.toggle('is-on', sfxState.enabled);
+            if (toggleLabel) toggleLabel.textContent = sfxState.enabled ? 'SFX On' : 'SFX Off';
+          };
+          syncBtn();
+          toggle.addEventListener('click', () => {
+            sfxState.enabled = !sfxState.enabled;
+            syncBtn();
+            if (sfxState.enabled) playTone(520, 780, 0.06, 0.035);
+          });
+        }
+
+        // 2. Folder hover micro-sfx + gentle 3D pointer tilt
+        document.querySelectorAll<HTMLElement>('.studio-folder').forEach((folder) => {
+          if (folder.dataset.bound) return;
+          folder.dataset.bound = '1';
+          folder.addEventListener('mouseenter', () => playTone(460, 640, 0.04, 0.025));
+          folder.addEventListener('click', () => playTone(620, 920, 0.055, 0.03));
+
+          if (!reduced && window.matchMedia('(hover: hover)').matches) {
+            folder.addEventListener('mousemove', (e) => {
+              const r = folder.getBoundingClientRect();
+              const rx = ((e.clientX - r.left) / r.width - 0.5) * 6;
+              const ry = ((e.clientY - r.top) / r.height - 0.5) * -5;
+              folder.style.setProperty('--tilt-x', `${rx.toFixed(2)}deg`);
+              folder.style.setProperty('--tilt-y', `${ry.toFixed(2)}deg`);
+            });
+            folder.addEventListener('mouseleave', () => {
+              folder.style.setProperty('--tilt-x', '0deg');
+              folder.style.setProperty('--tilt-y', '0deg');
+            });
+          }
+        });
+
+        // 3. Interactive 6-Layer VFX Scrubber
+        document.querySelectorAll<HTMLElement>('[data-scrubber]').forEach((root) => {
+          if (root.dataset.bound) return;
+          root.dataset.bound = '1';
+          const frames = [...root.querySelectorAll<HTMLElement>('[data-step-frame]')];
+          const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-step-btn]')];
+          const range = root.querySelector<HTMLInputElement>('[data-step-range]');
+          const badge = root.querySelector<HTMLElement>('[data-step-badge]');
+          const caption = root.querySelector<HTMLElement>('[data-step-caption]');
+          const counter = root.querySelector<HTMLElement>('[data-step-counter]');
+
+          const activate = (idx: number, audible = false) => {
+            const clamped = Math.max(0, Math.min(frames.length - 1, idx));
+            frames.forEach((f, i) => f.classList.toggle('is-active', i === clamped));
+            buttons.forEach((b, i) => {
+              const on = i === clamped;
+              b.classList.toggle('is-active', on);
+              b.setAttribute('aria-selected', String(on));
+            });
+            const activeBtn = buttons[clamped];
+            if (range) range.value = String(clamped);
+            if (badge && activeBtn?.dataset.label) badge.textContent = activeBtn.dataset.label;
+            if (caption && activeBtn?.dataset.caption) caption.textContent = activeBtn.dataset.caption;
+            if (counter) counter.textContent = `${clamped + 1} / ${frames.length}`;
+            if (audible) playTone(380 + clamped * 55, 440 + clamped * 65, 0.035, 0.024);
+          };
+
+          buttons.forEach((btn, i) => btn.addEventListener('click', () => activate(i, true)));
+          range?.addEventListener('input', () => activate(Number(range.value), true));
+        });
+
+        // 4. Hero & Clip Video Cards (hover preview muted, click to play with audio, pause offscreen)
+        const videos = [...document.querySelectorAll<HTMLVideoElement>('video[data-smart-video]')];
+        if (videos.length > 0) {
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              const v = entry.target as HTMLVideoElement;
+              if (!entry.isIntersecting && !v.paused) v.pause();
+            });
+          }, { threshold: 0.15 });
+
+          videos.forEach((v) => {
+            if (v.dataset.bound) return;
+            v.dataset.bound = '1';
+            io.observe(v);
+
+            // Mute other videos when user unmutes one
+            v.addEventListener('volumechange', () => {
+              if (!v.muted) {
+                videos.forEach((o) => { if (o !== v) o.muted = true; });
+              }
+            });
+
+            // Hover-to-preview silently on desktop (if not explicitly playing with audio)
+            const card = v.closest<HTMLElement>('[data-video-card]');
+            if (card && !reduced && window.matchMedia('(hover: hover)').matches) {
+              card.addEventListener('mouseenter', () => {
+                if (v.paused && v.dataset.userPaused !== '1') {
+                  v.muted = true;
+                  v.play().catch(() => {});
+                }
+              });
+              card.addEventListener('mouseleave', () => {
+                if (v.muted && !v.paused) v.pause();
+              });
+            }
+          });
+        }
+
+        // Hero showreel play button overlay
+        document.querySelectorAll<HTMLElement>('[data-reel-trigger]').forEach((btn) => {
+          if (btn.dataset.bound) return;
+          btn.dataset.bound = '1';
+          btn.addEventListener('click', () => {
+            const box = btn.closest<HTMLElement>('[data-reel-box]');
+            const video = box?.querySelector<HTMLVideoElement>('video');
+            if (!video) return;
+            box?.classList.add('is-playing');
+            video.muted = false;
+            video.controls = true;
+            video.play().catch(() => {
+              video.muted = true;
+              video.play().catch(() => {});
+            });
+            playTone(540, 820, 0.05, 0.03);
+          });
+        });
+      }
+
+      document.addEventListener('astro:page-load', initInteractiveUI);
+    </script>
   </body>
 </html>
