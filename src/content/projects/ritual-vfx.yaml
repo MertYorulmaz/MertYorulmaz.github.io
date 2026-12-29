@@ -34,6 +34,10 @@ card:
   caption: RitualVFX · Unreal Engine 5.8
 socialImage: /social/portfolio.jpg
 links:
+  - label: Free UE5 Plugin (GitHub)
+    href: https://github.com/MertYorulmaz/RitualVFX
+  - label: Fab Store (Devotia 3D)
+    href: https://www.fab.com/sellers/Devotia%203D
   - label: View on ArtStation
     href: https://www.artstation.com/artwork/EYb4JK
   - label: Watch on LinkedIn
