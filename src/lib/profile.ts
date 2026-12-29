@@ -3,7 +3,6 @@ export const profile = {
   title: 'Unreal Engine Developer · Real-Time VFX & Technical Systems',
   shortTitle: 'Unreal Engine Developer',
   location: 'Fethiye, Türkiye · Remote',
-  email: 'mertyorulmazue@gmail.com',
   linkedIn: 'https://www.linkedin.com/in/mertyorulmaz-dev/',
   artStation: 'https://www.artstation.com/mertyorulmaz',
   gitHub: 'https://github.com/MertYorulmaz',
