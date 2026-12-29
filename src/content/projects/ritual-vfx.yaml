@@ -3,17 +3,17 @@ draft: false
 order: 1
 folderTag: 01 / VFX
 folderLabel: Real-Time VFX
-folderMeta: 6 Effects · 0.4–1.6 ms GPU
+folderMeta: 12 Effects · Free Vol. 1 Open-Source
 folderAccent: crimson
 folderCards:
-  - image: ../../assets/vfx/sunless-warrior.jpg
-    alt: Giant ink warrior rising beneath a black solar eclipse in a two-tone paper and ink world.
+  - image: ../../assets/vfx/thousand-seals.jpg
+    alt: Forty-six glowing violet and gold arcane seals firing curved energy missiles across a dark reflective studio grid.
+  - image: ../../assets/vfx/event-horizon.jpg
+    alt: Golden accretion disk black hole with real-time gravitational lensing and orbiting debris in Unreal Engine 5.8.
   - image: ../../assets/vfx/second-moon.jpg
     alt: Colossal moon opening a crimson eye behind volumetric red clouds above a dark valley.
-  - image: ../../assets/vfx/glass-world.jpg
-    alt: Daytime sky shattering into reflective glass shards revealing a ringed starry cosmos.
-  - image: ../../assets/vfx/puppeteer.jpg
-    alt: Giant black lacquer hands descending from sunset clouds with glowing crimson threads.
+  - image: ../../assets/vfx/night-whale.jpg
+    alt: Cosmic starry whale breaching out of a reflective galaxy pool beneath a starfield sky.
 platform: Unreal Engine 5.8
 brand: Ritual Frontier / Devotia 3D
 release: Real-Time VFX Library · 2026
@@ -97,6 +97,60 @@ clips:
     video: /media/sword-blink.mp4
     poster: ../../assets/vfx/sword.jpg
     alt: Dual-tone violet and white stylized sword slash arc curving in mid-swing in Unreal Engine 5.8.
+  - id: thousand-seals
+    title: Thousand Seals
+    tag: Free Vol. 1 Open-Source
+    gpuCost: "Lumen VFX Gym · UE 5.8"
+    summary: A 46-seal sacred geometry dome fires curved energy volleys before locking seven giant rings into an orbital violet laser beam and nova detonation.
+    note: Included free in the open-source RitualVFX Vol. 1 runtime plugin on GitHub with synchronized audio and ARVFXPreviewActor.
+    video: /media/thousand-seals.mp4
+    poster: ../../assets/vfx/thousand-seals.jpg
+    alt: Forty-six violet and gold arcane seals firing curved energy ribbons across a dark grid stage.
+  - id: event-horizon
+    title: Event Horizon
+    tag: Cosmic Ultimate
+    gpuCost: "HLSL Lensing · UE 5.8"
+    summary: A golden accretion-disk black hole bends background space with custom HLSL gravitational lensing, draws stone debris into orbit, and collapses in a solar detonation.
+    note: Built as a self-contained URVFXEffect data asset with synchronized radial pull fields and camera shake curves.
+    video: /media/event-horizon.mp4
+    poster: ../../assets/vfx/event-horizon.jpg
+    alt: Glowing golden black hole accretion disk bending light and pulling rock debris in Unreal Engine 5.8.
+  - id: night-whale
+    title: Night Whale
+    tag: Cosmic Summon
+    gpuCost: "Lumen VFX Gym · UE 5.8"
+    summary: A luminous starry whale breaches out of a reflective galaxy pool beneath a procedural starfield dome, casting cool reflections across the arena floor.
+    note: Combines custom procedural mesh ribbons, starfield sky shader override, and layered underwater audio swells.
+    video: /media/night-whale.mp4
+    poster: ../../assets/vfx/night-whale.jpg
+    alt: Luminous starry cosmic whale leaping from a galaxy floor beneath a deep blue night sky.
+  - id: sevenfold-decree
+    title: Sevenfold Decree
+    tag: Free Vol. 1 Open-Source
+    gpuCost: "Lumen VFX Gym · UE 5.8"
+    summary: Seven stacked turquoise and gold arcane rings lock overhead in sequence, channel energy downward, and trigger a full-arena shockwave blast.
+    note: Included free in RitualVFX Vol. 1 on GitHub (verified via Epic RunUAT BuildPlugin for Win64 Development and Shipping).
+    video: /media/sevenfold-decree.mp4
+    poster: ../../assets/vfx/sevenfold-decree.jpg
+    alt: Seven stacked turquoise and gold glowing magic circles suspended above a dark studio grid floor.
+  - id: worldseam
+    title: Worldseam
+    tag: Dimensional Ultimate
+    gpuCost: "Lumen VFX Gym · UE 5.8"
+    summary: A towering magma pillar stitched with glowing runes erupts in front of a colossal golden mandala while molten fissures fracture the ground.
+    note: Uses custom HLSL emissive heat ramps and procedural scorch field parameters for ground reactivity.
+    video: /media/worldseam.mp4
+    poster: ../../assets/vfx/worldseam.jpg
+    alt: Colossal golden mandala behind a glowing stitched magma pillar and cracked molten ground.
+  - id: tempest-verdict
+    title: Tempest Verdict
+    tag: Storm Ultimate
+    gpuCost: "Lumen VFX Gym · UE 5.8"
+    summary: Twin violet and cyan magic rings open above the arena as a giant lightning blade pierces down through a swirling cloud ring.
+    note: Layers procedural ribbon lightning, animated cloud skirt meshes, and directional impact lighting.
+    video: /media/tempest-verdict.mp4
+    poster: ../../assets/vfx/tempest-verdict.jpg
+    alt: Giant glowing cyan lightning sword descending through twin violet magic rings onto a dark reflective grid.
 optimization:
   title: Cutting peak GPU frame time by 48%
   summary: During The Second Moon debris phase, four overlapping spawns pushed worst-case frame time to 27.4 ms at 1080p Epic. Layer-by-layer profiling proved smoke was not the culprit; the debris Niagara emitter was instancing 40K-triangle rock meshes.
